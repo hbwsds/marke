@@ -5,7 +5,7 @@ test('all app persistent data is under isolated TEST_ONLY userData',()=>{
  const m=read('main.js');
  assert.match(m,/app\.setPath\('userData', isolatedTestUserData\)/);
  assert.match(m,/Marke_Kindle_Integration_TEST_ONLY/);
- assert.doesNotMatch(m,/app\.setPath\('userData', legacyUserData\)/);
+ assert.doesNotMatch(m,/app\.setPath\('userData', profile\.dir\)/);
 });
 test('no incomplete Kindle SQLite books enter merge and fallback goes to Amazon Notebook',()=>{
  const r=read('renderer.js');

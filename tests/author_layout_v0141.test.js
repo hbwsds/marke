@@ -28,7 +28,7 @@ test('author profile responsive grid keeps photo left, title right and avoids mo
 
 test('author layout update preserves store paths and author cropping',()=>{
  assert.match(read('renderer.js'),/indexedDB\.open\('OpenKnotes_Reader',2\)/);
- assert.match(read('main.js'),/app\.setPath\('userData', legacyUserData\)/);
+ assert.match(read('main.js'),/app\.setPath\('userData', profile\.dir\)/);
  assert.match(read('renderer.js'),/window\.MarkeImageEditor\.authorModal/);
  assert.equal(require('../package.json').version,'0.15.0');
 });

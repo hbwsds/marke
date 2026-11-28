@@ -12,7 +12,7 @@ test('v0.14.5 package, menu, avatars and new poster scripts are routed correctly
   }
   assert.match(html,/id="poster-image-file"/);
   assert.match(html,/id="poster-show-qr"/);
-  assert.match(main,/app\.getPath\('appData'\), 'Open Knotes'/);
+  assert.match(main,/resolveProfileDir\(app\.getPath\('appData'\)\)/);
   assert.match(read('renderer.js'),/indexedDB\.open\('OpenKnotes_Reader',2\)/);
   assert.match(read('avatar.js'),/await window\.MarkeImageEditor\.avatarModal/);
 });

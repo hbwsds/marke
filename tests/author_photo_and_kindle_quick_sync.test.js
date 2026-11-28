@@ -33,7 +33,7 @@ test('one-click quick Kindle scan wired to existing deduplicating pipeline',()=>
  assert.ok(read('main.js').includes('My Clippings.txt'));
 });
 test('legacy profile store and app origin are unchanged',()=>{
- assert.match(read('main.js'),/app\.setPath\('userData', legacyUserData\)/);
+ assert.match(read('main.js'),/app\.setPath\('userData', profile\.dir\)/);
  assert.match(read('renderer.js'),/indexedDB\.open\('OpenKnotes_Reader',2\)/);
  assert.equal(require('../package.json').version,'0.15.0');
 });

@@ -28,7 +28,7 @@ test('privacy notice translated in supported locales',()=>{
   for(const t of ['Local data & backups','ローカルデータとバックアップ','Lokala data och säkerhetskopior'])assert.ok(i18n.includes(t));
 });
 test('legacy data identifiers unchanged',()=>{
-  assert.match(read('main.js'),/app\.setPath\('userData', legacyUserData\)/);
+  assert.match(read('main.js'),/app\.setPath\('userData', profile\.dir\)/);
   assert.match(read('renderer.js'),/indexedDB\.open\('OpenKnotes_Reader',2\)/);
   assert.equal(require('../package.json').version,'0.15.0');
 });

@@ -12,13 +12,15 @@ const {NotionService} = require('./notion_service');
 const {makeClient:makeNotionOAuthClient}=require('./notion_oauth_client');
 const {CloudBackupService} = require('./cloud_backup_service');
 const {readGoogleDesktopOAuthConfig} = require('./google_desktop_oauth_config');
-// Release profile. The official library has always lived in %APPDATA%\Open Knotes
-// (the project's earlier name). Keep this folder name fixed even though the app is
-// now called Märke: renaming it would make existing readers open an empty library.
-// IndexedDB stays in the same folder (default sessionData), so the stored books,
-// highlights and notes from v0.17.x are picked up unchanged.
-const legacyUserData = path.join(app.getPath('appData'), 'Open Knotes');
-app.setPath('userData', legacyUserData);
+// Release profile: %APPDATA%\Marke, set before ready. A library from before 0.18.0
+// (%APPDATA%\Open Knotes, the project's earlier name) is copied over on the first
+// start and the old folder is kept as a backup (see profile_dir.js). IndexedDB stays
+// in the same folder (default sessionData), and the internal openknotes:// origin is
+// unchanged, so the stored books, highlights and notes come along as they are.
+const {resolveProfileDir} = require('./profile_dir');
+const profile = resolveProfileDir(app.getPath('appData'));
+if (profile.error) console.warn('Märke: could not copy the Open Knotes library; using it in place this time.', profile.error);
+app.setPath('userData', profile.dir);
 app.setName('Märke');
 const BookActions = require('./book_actions');
 const AmazonRegions = require('./amazon_regions');

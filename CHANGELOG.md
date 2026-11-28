@@ -35,5 +35,5 @@
 
 **發行**
 
-- 改為正式版設定，沿用 `%APPDATA%\Open Knotes` 書庫，與 0.17.x 相同。
+- 改為正式版設定。書庫資料夾改為 `%APPDATA%\Marke`；第一次啟動時會自動把舊版的 `%APPDATA%\Open Knotes` 複製過來，舊資料夾原封不動保留作為備份。
 - 提供 Windows 安裝檔（NSIS），以及 GitHub Actions 自動打包。

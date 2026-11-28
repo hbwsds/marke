@@ -70,7 +70,7 @@ test('RC2: if Windows Shell sees no MOBI, diagnostic is explicit and no book is 
 test('release: official profile and version 0.18.0 (RC isolated folders retired)',()=>{
  const m=source('main.js'),pkg=require('../package.json');
  assert.doesNotMatch(m,/Marke_v0180_RC1_USERDATA_ONLY|Marke_v0180_RC1_Chromium_ONLY/);
- assert.match(m,/'Open Knotes'/);
+ assert.match(source('profile_dir.js'),/LEGACY_FOLDER = 'Open Knotes'/);
  assert.equal(pkg.version,'0.18.0');
  assert.match(source('index.html'),/rail-version">0\.18\.0</);
 });

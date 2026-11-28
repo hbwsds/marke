@@ -12,10 +12,10 @@ test('Märke package and visible app version are 0.18.0', () => {
   assert.match(read('index.html'),/Märke · 書痕 v0\.18\.0/);
   assert.match(read('index.html'),/rail-version">0\.18\.0/);
 });
-test('old userData location, IndexedDB origin and DB name remain unchanged',()=>{
+test('Marke userData location set before ready; IndexedDB origin and DB name unchanged',()=>{
   const main=read('main.js'),renderer=read('renderer.js');
-  assert.match(main,/app\.setPath\('userData', legacyUserData\)/);
-  assert.match(main,/app\.getPath\('appData'\), 'Open Knotes'/);
+  assert.match(main,/app\.setPath\('userData', profile\.dir\)/);
+  assert.match(main,/resolveProfileDir\(app\.getPath\('appData'\)\)/);
   assert.match(main,/win\.loadURL\('openknotes:\/\/local\/index\.html'\)/);
   assert.match(renderer,/indexedDB\.open\('OpenKnotes_Reader',2\)/);
 });

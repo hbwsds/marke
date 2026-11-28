@@ -148,7 +148,7 @@ test('renderer cloud restoration is gated behind local recovery snapshot and use
  const main=fs.readFileSync(path.join(__dirname,'..','main.js'),'utf8');
  assert.match(main,/new CloudBackupService/);
  assert.match(main,/authorized\(event\)/);
- assert.match(main,/app\.setPath\('userData', legacyUserData\)/);
+ assert.match(main,/app\.setPath\('userData', profile\.dir\)/);
 });
 
 

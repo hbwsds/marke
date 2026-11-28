@@ -64,7 +64,7 @@ test('RC1: direct USB click is preview-only by default; background Kindle sync i
 });
 test('release: official profile, version and resource routing',()=>{
  const m=read('main.js'),h=read('index.html');
- assert.match(m,/app\.setPath\('userData', legacyUserData\)/);
+ assert.match(m,/app\.setPath\('userData', profile\.dir\)/);
  assert.doesNotMatch(m,/app\.setPath\('sessionData'/);
  assert.match(m,/kindle_rc_safety\.js/);assert.match(h,/kindle_rc_safety\.js/);
  assert.match(h,/Märke · 書痕 v0\.18\.0/);

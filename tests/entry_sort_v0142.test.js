@@ -42,5 +42,5 @@ test('app includes the script, native protocol permission, controls, and transie
  assert.match(read('i18n.js'),/"Anteckningar först"/);
  assert.equal(require('../package.json').version,'0.15.0');
  assert.match(js,/indexedDB\.open\('OpenKnotes_Reader',2\)/);
- assert.match(read('main.js'),/app\.setPath\('userData', legacyUserData\)/);
+ assert.match(read('main.js'),/app\.setPath\('userData', profile\.dir\)/);
 });
