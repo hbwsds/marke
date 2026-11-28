@@ -37,3 +37,4 @@
 
 - 改為正式版設定。書庫資料夾改為 `%APPDATA%\Marke`；第一次啟動時會自動把舊版的 `%APPDATA%\Open Knotes` 複製過來，舊資料夾原封不動保留作為備份。
 - 提供 Windows 安裝檔（NSIS），以及 GitHub Actions 自動打包。
+- 瀏覽器擴充功能的原始碼放在 `extension` 資料夾，每次發行會同時附上擴充功能 ZIP。

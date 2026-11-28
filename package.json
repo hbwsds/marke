@@ -11,7 +11,7 @@
     "start": "electron .",
     "test": "node --test tests/*.test.js",
     "dist:win": "electron-builder --win --x64 --publish never",
-    "package:win": "electron-packager . \"Märke\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/marke-icon.ico --ignore=dist --ignore=tests --ignore=scripts --ignore=\\.github",
+    "package:win": "electron-packager . \"Märke\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/marke-icon.ico --ignore=dist --ignore=tests --ignore=scripts --ignore=\\.github --ignore=^/extension",
     "test:integration": "node --test tests/lab_mobi_bridge.test.js tests/kindle_incomplete_filter.test.js tests/lab_test_db_reader.test.js tests/kindle_format_guard.test.js",
     "test:rc": "node --test tests/kindle_rc1_safety.test.js tests/kindle_rc2_mtp.test.js tests/kindle_rc3_diagnostics.test.js tests/lab_mobi_bridge.test.js tests/lab_test_db_reader.test.js tests/kindle_format_guard.test.js tests/kindle_rc31_notes.test.js",
     "test:notes": "node --test tests/kindle_rc31_notes.test.js"
@@ -36,6 +36,7 @@
       "!scripts{,/**}",
       "!dist{,/**}",
       "!.github{,/**}",
+      "!extension{,/**}",
       "!*.bat",
       "!*.md",
       "!reader_oauth_config.local.example.js"

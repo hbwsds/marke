@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Märke · Kindleanteckningar",
+  "description": "Märke 的 Amazon Kindle Notebook 筆記匯出工具，支援日本、美國及其他地區的 Notebook。手動下載本機 JSON，供 Märke 匯入；不需要伺服器或密碼權限。",
+  "version": "0.18.1",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Märke · Kindleanteckningar",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/marke-16.png",
+      "32": "icons/marke-32.png",
+      "48": "icons/marke-48.png",
+      "128": "icons/marke-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/marke-16.png",
+    "32": "icons/marke-32.png",
+    "48": "icons/marke-48.png",
+    "128": "icons/marke-128.png"
+  },
+  "short_name": "Märke",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/marke-48.png"
+      ],
+      "matches": [
+        "https://read.amazon.com/*",
+        "https://read.amazon.co.jp/*",
+        "https://read.amazon.co.uk/*",
+        "https://read.amazon.ca/*",
+        "https://read.amazon.com.au/*",
+        "https://read.amazon.in/*",
+        "https://read.amazon.es/*",
+        "https://lesen.amazon.de/*",
+        "https://leggi.amazon.it/*",
+        "https://lire.amazon.fr/*"
+      ]
+    }
+  ]
+}

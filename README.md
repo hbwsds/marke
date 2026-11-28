@@ -34,6 +34,17 @@ Märke（瑞典語「記號」，中文名「書痕」）是一個整理 Kindle 
 
 目前安裝檔還沒有程式碼簽章，Windows 可能會跳出「Windows 已保護您的電腦」。這時按「其他資訊」→「仍要執行」即可。
 
+### 瀏覽器擴充功能（匯出 Amazon Notebook）
+
+在 Amazon 買的電子書，書摘要從 Amazon 官方的 Notebook 頁面取得。擴充功能的原始碼在 [`extension`](extension) 資料夾。
+
+1. 到 [Releases](../../releases) 下載 `Marke-Extension-版本號.zip` 並解壓。
+2. 在 Chrome 打開 `chrome://extensions`，Edge 則是 `edge://extensions`，開啟「開發人員模式」。
+3. 按「載入未封裝項目」，選擇解壓後的 `extension` 資料夾（裡面要有 `manifest.json`）。
+4. 登入你所在地區的 Notebook，例如 [日本](https://read.amazon.co.jp/notebook)、[美國](https://read.amazon.com/notebook)。按工具列的小貓圖示匯出 JSON，再到書痕「偏好設定 → 匯入」匯入。
+
+支援日本、美國、英國、加拿大、澳洲、印度、德國、法國、義大利、西班牙的 Notebook。擴充功能只讀取 Notebook 頁面，JSON 只存在你的電腦。
+
 ## 資料存在哪裡
 
 書庫只存在你自己的電腦：`%APPDATA%\Marke`。解除安裝時不會刪除這個資料夾。

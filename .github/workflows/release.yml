@@ -1,5 +1,5 @@
 # 推送 v 開頭的標籤（例如 v0.18.0）時，在 GitHub 的 Windows 機器上打包安裝檔，
-# 並建立一個「草稿」Release，把 Marke-Setup-x.y.z.exe 附上去。確認無誤後再手動發布。
+# 並建立一個「草稿」Release，把 Marke-Setup-x.y.z.exe 和瀏覽器擴充功能 ZIP 附上去。確認無誤後再手動發布。
 name: Build Windows installer
 
 on:
@@ -34,15 +34,25 @@ jobs:
       - name: Build installer
         run: npm run dist:win
 
+      - name: Package browser extension
+        shell: pwsh
+        run: |
+          $version = (Get-Content extension/manifest.json -Raw | ConvertFrom-Json).version
+          Compress-Archive -Path extension -DestinationPath "dist/Marke-Extension-$version.zip"
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: Marke-Setup
-          path: dist/Marke-Setup-*.exe
+          path: |
+            dist/Marke-Setup-*.exe
+            dist/Marke-Extension-*.zip
 
       - name: Create draft release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          files: dist/Marke-Setup-*.exe
+          files: |
+            dist/Marke-Setup-*.exe
+            dist/Marke-Extension-*.zip
