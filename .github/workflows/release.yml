@@ -1,0 +1,48 @@
+# 推送 v 開頭的標籤（例如 v0.18.0）時，在 GitHub 的 Windows 機器上打包安裝檔，
+# 並建立一個「草稿」Release，把 Marke-Setup-x.y.z.exe 附上去。確認無誤後再手動發布。
+name: Build Windows installer
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      MARKE_GOOGLE_CLIENT_ID: ${{ secrets.MARKE_GOOGLE_CLIENT_ID }}
+      MARKE_GOOGLE_CLIENT_SECRET: ${{ secrets.MARKE_GOOGLE_CLIENT_SECRET }}
+      MARKE_ONEDRIVE_CLIENT_ID: ${{ secrets.MARKE_ONEDRIVE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Write publisher OAuth IDs (only if repository secrets are set)
+        run: node scripts/write-oauth-config.js
+
+      - name: Build installer
+        run: npm run dist:win
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marke-Setup
+          path: dist/Marke-Setup-*.exe
+
+      - name: Create draft release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: dist/Marke-Setup-*.exe

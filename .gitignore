@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+*.json.bak
+.env
+.env.*
+**/My Clippings.txt
+open_knotes_backup_*.json
+open-knotes-auto-*.json
+personal-notes/
+private-data/
+
+# v0.13.0 personal backups and profile data
+marke_backup_*.json
+
+# v0.15.0: never publish OAuth credentials or user cloud exports
+marke-cloud-credentials.json
+marke-cloud-*.json
+
+# Publisher OAuth IDs: written before packaging, never committed
+reader_oauth_config.local.js
+
+# Kindle databases and exports contain private notes
+*.db
+*.db-journal
+*.sqlite3
+marke-kindle-notebook-*.json
+marke-kindle-device-*.json
+Marke_*Diagnostic*.json

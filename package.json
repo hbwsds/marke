@@ -1,0 +1,68 @@
+{
+  "name": "marke-reader",
+  "productName": "Märke",
+  "version": "0.18.0",
+  "description": "Märke（書痕）：整理 Kindle 書摘與筆記的桌面軟體。",
+  "main": "main.js",
+  "author": "Halvskugga Bokförlag",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "package:win": "electron-packager . \"Märke\" --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/marke-icon.ico --ignore=dist --ignore=tests --ignore=scripts --ignore=\\.github",
+    "test:integration": "node --test tests/lab_mobi_bridge.test.js tests/kindle_incomplete_filter.test.js tests/lab_test_db_reader.test.js tests/kindle_format_guard.test.js",
+    "test:rc": "node --test tests/kindle_rc1_safety.test.js tests/kindle_rc2_mtp.test.js tests/kindle_rc3_diagnostics.test.js tests/lab_mobi_bridge.test.js tests/lab_test_db_reader.test.js tests/kindle_format_guard.test.js tests/kindle_rc31_notes.test.js",
+    "test:notes": "node --test tests/kindle_rc31_notes.test.js"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "@electron/packager": "20.3.1"
+  },
+  "homepage": "https://www.halvskugga.se/",
+  "build": {
+    "appId": "se.halvskugga.marke",
+    "productName": "Märke",
+    "copyright": "Copyright © 2026 Halvskugga Bokförlag",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!tests{,/**}",
+      "!scripts{,/**}",
+      "!dist{,/**}",
+      "!.github{,/**}",
+      "!*.bat",
+      "!*.md",
+      "!reader_oauth_config.local.example.js"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/marke-icon.ico",
+      "artifactName": "Marke-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Märke 書痕",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/marke-icon.ico",
+      "uninstallerIcon": "assets/marke-icon.ico"
+    }
+  }
+}
